@@ -1,0 +1,220 @@
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 0 10px;
+}
+
+.calendar-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--text-3);
+    font-weight: 600;
+}
+
+/* Month stepper — same shape as .btn so the calendar matches every other page. */
+.calendar-header button {
+    padding: 6px 12px;
+    background: var(--surface);
+    color: var(--text-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .15s, color .15s;
+}
+
+.calendar-header button:hover {
+    background: var(--surface-3);
+    color: var(--text);
+}
+
+/* Inline protocol shortcut inside a calendar entry. */
+.calendar-session-protocol {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    color: inherit;
+    display: inline-flex;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.calendar-day-header {
+    background: var(--surface-2);
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.calendar-day {
+    background: var(--surface);
+    min-height: 120px;
+    padding: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.calendar-day.empty {
+    background: var(--surface-2);
+    cursor: default;
+}
+
+.calendar-day.empty:hover {
+    background: var(--surface-2);
+}
+
+.calendar-day:hover:not(.empty) {
+    background: var(--surface-3);
+}
+
+.calendar-day.today {
+    background: var(--accent-soft);
+}
+
+.calendar-day.today .calendar-day-number {
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-day-number {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-3);
+    font-size: 14px;
+    align-self: flex-end;
+}
+
+.calendar-sessions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.calendar-session {
+    color: white;
+    padding: 4px 6px;
+    border-radius: var(--radius-xs);
+    font-size: 11px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    transition: transform 0.1s;
+}
+
+.calendar-session:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.calendar-session-delete {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--danger);
+    border: none;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    opacity: 0;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.calendar-session:hover .calendar-session-delete {
+    opacity: 1;
+}
+
+.calendar-session-delete:hover {
+    background: var(--danger-soft);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 10px 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-2);
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.legend-item span {
+    font-size: 13px;
+    color: var(--text-3);
+    font-weight: 500;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes ai-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; text-shadow: 0 0 10px rgba(109, 40, 217, 0.5); }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+.ai-spinner {
+  animation: ai-pulse 1.5s ease-in-out infinite;
+  display: inline-block;
+}

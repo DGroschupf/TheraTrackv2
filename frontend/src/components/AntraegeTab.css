@@ -1,0 +1,200 @@
+.antraege-list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Buttons come from styles/theme.css (.btn / .btn.primary). */
+
+.antraege-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.antrag-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.antrag-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--surface-3);
+}
+
+.patient-name {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-draft { background: var(--surface-3); color: var(--text-3); }
+.status-submitted { background: #e0f2fe; color: #0284c7; }
+.status-granted { background: #dcfce7; color: #16a34a; }
+.status-rejected { background: #fee2e2; color: var(--danger); }
+
+.card-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.antrag-card-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--muted-2);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.antrag-card-delete:hover {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.1));
+  color: var(--danger, #dc2626);
+}
+
+.antrag-title {
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+.antrag-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.text-preview {
+  font-size: 13px;
+  color: var(--muted-2);
+  font-style: italic;
+  background: var(--surface-2);
+  padding: 10px;
+  border-radius: 8px;
+  border-left: 3px solid var(--border);
+}
+
+/* Editor View */
+.antrag-editor-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.editor-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* .btn-back / .btn-save-antrag come from styles/theme.css. */
+
+.editor-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.editor-meta h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.meta-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-patient, .badge-type {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badge-patient { background: #fef3c7; color: #d97706; }
+.badge-type { background: #f3e8ff; color: #9333ea; }
+
+.status-select {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Re-use ProtocolEditor classes for the rich text area */
+.rich-editor-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  animation: slideUp 0.3s ease;
+  z-index: 1000;
+}
+
+.toast-success { background: #10b981; }
+.toast-error { background: #ef4444; }
+
+@keyframes slideUp {
+  from { transform: translate(-50%, 20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}

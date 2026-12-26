@@ -1,0 +1,136 @@
+/* Session Workspace — preparation board & live session.
+   Shell, buttons, tables, fields, pills and modals live in
+   src/styles/theme.css and are available app-wide. */
+
+/* Session form modal — grouped sections */
+.ws-form-section-title {
+  display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em; color: var(--muted-2); margin-bottom: 12px;
+}
+.ws-form-section + .ws-form-section { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+/* Read-only session summary (view mode) */
+.ws-view-hero { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ws-view-date { font-size: 15px; font-weight: 600; color: var(--text); }
+.ws-view-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: 14px; gap: 12px; }
+.ws-view-row .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; font-weight: 600; }
+.ws-view-row .v { color: var(--text); font-weight: 500; text-align: right; }
+.ws-view-notes { font-size: 14px; line-height: 1.55; color: var(--text-2); white-space: pre-wrap; }
+
+/* Preparation board — two panes */
+/* Source pane keeps the bulk of the width — that is where highlighting happens —
+   but the script pane stays wide enough to read a quote without truncation. */
+.prep-board { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 20px; align-items: start; }
+@media (max-width: 1200px) { .prep-board { grid-template-columns: minmax(0, 1fr) 340px; } }
+@media (max-width: 1000px) { .prep-board { grid-template-columns: 1fr; } }
+.prep-source { display: flex; flex-direction: column; gap: 16px; }
+/* overflow stays visible so magnified dock icons are not clipped at the card edge */
+.prep-patient { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.prep-patient-head {
+  padding: 12px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.prep-patient-head h3 { margin: 0; font-size: 15px; }
+.prep-patient-head .delta { font-size: 12px; color: var(--muted); }
+.prep-diag { font-size: 12px; color: var(--text-3); margin-top: 4px; }
+
+.prep-empty { padding: 16px; color: var(--muted-2); font-size: 13px; font-style: italic; }
+
+/* rail on the left, opened artifact filling the rest */
+.prep-stage { display: flex; align-items: flex-start; gap: 16px; padding: 16px; }
+@media (max-width: 640px) { .prep-stage { flex-direction: column; } }
+
+.live-video-preview { width: 100%; max-height: 300px; border-radius: var(--radius-sm); background: #000; margin-top: 12px; }
+
+/* Highlight script (right pane) */
+.prep-script { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.prep-script .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+.prep-script h3 { margin: 0 0 4px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.prep-script .hint { font-size: 12px; color: var(--muted-2); margin: 0 0 12px; }
+.hl {
+  border: 1px solid var(--border); border-left: 3px solid var(--warn); border-radius: var(--radius-sm);
+  padding: 8px 10px; margin-bottom: 8px; background: #fffbeb;
+}
+.hl .hl-label { font-weight: 600; font-size: 14px; line-height: 1.4; }
+.hl .hl-quote {
+  font-size: 13px; line-height: 1.5; color: var(--text-2); margin-top: 4px;
+  border-left: 2px solid var(--border); padding-left: 8px;
+  max-height: 140px; overflow-y: auto;
+}
+.hl .hl-src { font-size: 11px; color: var(--muted-2); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+
+/* Origin line — which patient, which session. Highlights are read out of context. */
+.hl-origin { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.hl-pat {
+  font-size: 11px; font-weight: 700; letter-spacing: .02em;
+  background: var(--warn); color: #422006; border-radius: 999px; padding: 1px 8px;
+}
+.hl-sess { font-size: 11px; color: var(--muted-2); }
+.hl .hl-actions { display: flex; gap: 6px; margin-top: 6px; }
+.hl-note-input { margin-top: 6px; }
+
+/* Todos */
+.todo-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
+.todo-row.done label { text-decoration: line-through; color: var(--muted-2); }
+.todo-row label { flex: 1; font-size: 13px; cursor: pointer; }
+.todo-add { display: flex; gap: 6px; margin-top: 8px; }
+
+/* Live session — highlights are the main pane, notes/recording sit on the side */
+.live-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+@media (max-width: 1100px) { .live-grid { grid-template-columns: 1fr; } }
+.live-side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.live-notes { min-height: 260px; }
+.live-rec { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--danger); animation: pulse 1.1s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+.live-timer { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--danger); }
+.live-hl-card h3 { display: flex; align-items: center; gap: 8px; }
+.live-hl-count { font-size: 12px; font-weight: 500; color: var(--muted-2); margin-left: auto; }
+.live-hl-item {
+  border: 1px solid var(--border); border-left: 4px solid var(--warn); border-radius: var(--radius-sm);
+  padding: 14px 16px; margin-bottom: 12px; background: #fffbeb; cursor: pointer;
+}
+.live-hl-item:hover { border-color: var(--warn); }
+.live-hl-item.done { opacity: .45; background: var(--surface-2); }
+.live-hl-item.done .live-hl-label { text-decoration: line-through; }
+.live-hl-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.live-hl-num {
+  font-size: 12px; font-weight: 700; color: var(--muted-2);
+  min-width: 20px; height: 20px; border-radius: 999px; border: 1px solid var(--border);
+  display: inline-flex; align-items: center; justify-content: center; background: var(--surface);
+}
+.live-hl-label { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.live-hl-quote {
+  font-size: 15px; line-height: 1.55; color: var(--text-2); margin-top: 8px;
+  border-left: 2px solid var(--border); padding-left: 10px;
+}
+.live-hl-note { font-size: 14px; line-height: 1.5; color: var(--text-3); margin-top: 8px; }
+.live-finish-bar { margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px; }
+
+/* --- Overflow menu (toolbar "more actions") --- */
+/* .ws-menu lives in styles/theme.css (shared with .pe-menu). */
+
+/* Inline control for hiding the optional workspace steps — the same setting as
+   Einstellungen → Sitzungs-Arbeitsraum, reachable where it takes effect. */
+.ws-tab-config {
+  margin-left: auto;
+  padding-inline: 10px;
+  color: var(--muted-2);
+}
+.ws-tab-config:hover { color: var(--text-3); }
+
+.ws-tabprefs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: -10px 0 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 10px);
+  background: var(--surface-2);
+  font-size: 13px;
+}
+.ws-tabprefs label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.ws-tabprefs-title { font-weight: 600; color: var(--text-3); }
+.ws-tabprefs-hint { color: var(--muted-2); }

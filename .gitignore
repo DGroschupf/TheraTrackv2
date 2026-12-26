@@ -1,0 +1,103 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+dist/
+build/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Database
+*.db
+*.sqlite
+
+# Uploads
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node Modules
+node_modules/
+dist/
+
+# ChromaDB vector store
+backend/data/chroma/
+
+# Python virtual environments
+.venv/
+backend/.venv/
+
+# graphify generated knowledge graph (regenerable via /graphify)
+graphify-out/
+
+# Encryption vault (wrapped master key — required to unlock, never commit)
+vault.json
+backend/vault.json
+
+# Ad-hoc debug/verification output
+backend/debug_out.txt
+backend/schema_result.txt
+backend/scripts/migration_log.txt
+backend/scripts/verification_result.txt
+backend/scripts/schema_result.txt
+
+# dist directory for frontend build artifacts
+frontend/dist/
+dist-electron/
+
+.complexipy/
+.complexipy_cache/
+# Desktop build: staged third-party runtime, download cache, built installers
+electron/vendor/
+.vendor-cache/
+dist-electron/
+
+# ...but the electron-builder resources (icon, entitlements) are source, not output.
+!electron/build/
+!electron/build/**
+
+
+# Never commit data exports
+backend/scripts/*.csv
+*.xlsx
+*.docx

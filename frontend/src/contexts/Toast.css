@@ -1,0 +1,68 @@
+/* Namespaced `app-toast*` to avoid the global `.toast` in AntraegeTab.css
+   (bottom-center, white text) leaking into these notifications. */
+.app-toast-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.app-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  color: var(--text, #1e293b);
+  border: 1px solid var(--border, #e2e8f0);
+  border-left: 4px solid var(--accent, #3b82f6);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  animation: app-toast-in 0.22s ease;
+}
+
+.app-toast--success { border-left-color: #059669; }
+.app-toast--success .app-toast-icon { color: #059669; }
+.app-toast--error { border-left-color: #dc2626; }
+.app-toast--error .app-toast-icon { color: #dc2626; }
+.app-toast--info { border-left-color: #3b82f6; }
+.app-toast--info .app-toast-icon { color: #3b82f6; }
+
+.app-toast-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+}
+
+.app-toast-msg {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.app-toast-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted, #94a3b8);
+  padding: 2px;
+  display: flex;
+  border-radius: 4px;
+}
+
+.app-toast-close:hover { color: var(--text, #1e293b); }
+
+@keyframes app-toast-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}

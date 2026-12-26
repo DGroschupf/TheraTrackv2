@@ -1,0 +1,16 @@
+{
+  "name": "theratrack-server",
+  "version": "1.0.0",
+  "description": "Production server for TheraTrack React app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "xlsx": "^0.18.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

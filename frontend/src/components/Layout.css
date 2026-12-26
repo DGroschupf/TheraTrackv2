@@ -1,0 +1,202 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--text);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+  flex-shrink: 0;
+}
+
+.sidebar.collapsed {
+  width: 72px;
+}
+
+.sidebar-header {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--text-2);
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sidebar.collapsed .sidebar-header-top {
+  justify-content: center;
+}
+
+.sidebar-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--muted-2);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+}
+
+.sidebar-toggle-btn:hover {
+  background-color: var(--text-2);
+  color: white;
+}
+
+.sidebar-header h1 {
+  font-size: 22px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.user-info {
+  font-size: 13px;
+  color: var(--muted-2);
+  white-space: nowrap;
+  margin: 4px 0 0;
+}
+
+.sidebar.collapsed .sidebar-header h1,
+.sidebar.collapsed .user-info,
+.sidebar.collapsed .nav-section-title {
+  display: none;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.nav-menu li {
+  margin: 0;
+}
+
+.nav-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.nav-menu a:hover {
+  background-color: var(--text-2);
+}
+
+.nav-menu a.active {
+  background-color: var(--accent);
+  color: white;
+}
+
+.sidebar.collapsed .nav-menu a {
+  padding: 12px 0;
+  justify-content: center;
+}
+
+.sidebar.collapsed .nav-menu a span {
+  display: none;
+}
+
+.nav-section {
+  margin-top: 10px;
+}
+
+.nav-section-title {
+  display: block;
+  padding: 8px 20px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  letter-spacing: 1px;
+}
+
+.nav-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-section ul a {
+  padding-left: 44px;
+  font-size: 14px;
+}
+
+.sidebar.collapsed .nav-section ul a {
+  padding-left: 0;
+  justify-content: center;
+}
+
+.logout-btn {
+  margin: 16px;
+  padding: 12px;
+  background-color: var(--danger);
+  color: white;
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.sidebar.collapsed .logout-btn {
+  margin: 16px 12px;
+  padding: 12px 0;
+}
+
+.sidebar.collapsed .logout-btn span {
+  display: none;
+}
+
+.logout-btn:hover {
+  background-color: #b91c1c;
+}
+
+.main-content {
+  position: relative;
+  flex: 1;
+  padding: 30px;
+  background-color: var(--bg);
+  overflow-y: auto;
+  transition: margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.chat-sidebar-open .main-content {
+  margin-right: 520px;
+}
+
+/* Pushes Einstellungen to the bottom of the flat nav list. */
+.nav-spacer {
+  flex: 1;
+  min-height: 12px;
+  list-style: none;
+}

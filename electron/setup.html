@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<title>TheraTrack — Ersteinrichtung</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff; --fg: #14171a; --muted: #6b7280;
+    --line: #e5e7eb; --accent: #2563eb; --track: #eef2f7; --err: #b91c1c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111418; --fg:#e8eaed; --muted:#9aa3ad; --line:#272c33;
+            --accent:#5b8cff; --track:#1c2127; --err:#f87171; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 36px; background: var(--bg); color: var(--fg);
+    font: 14px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif;
+  }
+  h1 { font-size: 19px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  p.lead { margin: 0 0 22px; color: var(--muted); }
+  ul { list-style: none; margin: 0 0 20px; padding: 0; }
+  li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+  li:last-child { border-bottom: 0; }
+  .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .size { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { height: 4px; border-radius: 2px; background: var(--track); margin-top: 8px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s ease; }
+  .state { color: var(--muted); font-size: 12.5px; }
+  footer { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+  button {
+    font: inherit; padding: 8px 16px; border-radius: 7px; border: 1px solid var(--line);
+    background: transparent; color: var(--fg); cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button[disabled] { opacity: .5; cursor: default; }
+  .spacer { flex: 1; }
+  .error { color: var(--err); margin: 0 0 12px; }
+  .hint { color: var(--muted); font-size: 12.5px; margin: 14px 0 0; }
+</style>
+</head>
+<body>
+  <h1>Ersteinrichtung</h1>
+  <p class="lead">
+    TheraTrack lädt einmalig die Modelle herunter, die jede Installation braucht.
+    Alles läuft danach lokal — es werden keine Patientendaten an externe Dienste gesendet.
+  </p>
+
+  <p class="error" id="error" hidden></p>
+  <ul id="items"></ul>
+
+  <footer>
+    <span class="state" id="state">Bereit.</span>
+    <span class="spacer"></span>
+    <button id="skip">Später</button>
+    <button id="start" class="primary">Herunterladen</button>
+  </footer>
+  <p class="hint" id="hint"></p>
+
+<script>
+  const fmt = (b) => b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.round(b / 1e6) + ' MB'
+  const items = document.getElementById('items')
+  const stateEl = document.getElementById('state')
+  const errEl = document.getElementById('error')
+  const hintEl = document.getElementById('hint')
+  const startBtn = document.getElementById('start')
+  const skipBtn = document.getElementById('skip')
+  let rows = []
+
+  async function render() {
+    const { required, onDemand } = await window.setupApi.list()
+    const total = required.reduce((s, a) => s + a.bytes, 0)
+    items.innerHTML = ''
+    rows = required.map((a) => {
+      const li = document.createElement('li')
+      li.innerHTML =
+        '<div class="row"><span>' + a.label + '</span><span class="size">' + fmt(a.bytes) + '</span></div>' +
+        '<div class="bar"><i></i></div>'
+      items.appendChild(li)
+      return { fill: li.querySelector('i') }
+    })
+
+    // Named, not downloaded: these arrive by themselves the first time the
+    // matching feature is used, so nobody waits for them now.
+    const later = onDemand.map((m) => m.label + ' (' + fmt(m.bytes) + ')').join(', ')
+    hintEl.textContent = 'Gesamt ca. ' + fmt(total) +
+      '. Der Download kann unterbrochen und beim nächsten Start fortgesetzt werden.' +
+      (later ? ' Weitere Modelle werden erst bei der ersten Nutzung geladen: ' + later + '.' : '')
+  }
+
+  window.setupApi.onProgress((p) => {
+    const row = rows[p.index]
+    if (row && p.total) row.fill.style.width = Math.min(100, (p.completed / p.total) * 100) + '%'
+    const pct = p.total ? ' — ' + Math.round((p.completed / p.total) * 100) + '%' : ''
+    stateEl.textContent = '(' + (p.index + 1) + '/' + p.count + ') ' + p.label + (p.status ? ' · ' + p.status : '') + pct
+  })
+
+  window.setupApi.onError((msg) => {
+    errEl.hidden = false
+    errEl.textContent = msg
+    startBtn.disabled = false
+    startBtn.textContent = 'Erneut versuchen'
+    skipBtn.disabled = false
+    stateEl.textContent = 'Abgebrochen.'
+  })
+
+  window.setupApi.onDone(() => { stateEl.textContent = 'Fertig — App wird gestartet …' })
+
+  startBtn.onclick = () => {
+    errEl.hidden = true
+    startBtn.disabled = true
+    skipBtn.disabled = true
+    stateEl.textContent = 'Download läuft …'
+    window.setupApi.start()
+  }
+  skipBtn.onclick = () => window.setupApi.skip()
+
+  render()
+</script>
+</body>
+</html>

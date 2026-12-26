@@ -1,0 +1,117 @@
+{
+  "name": "theratrack-desktop",
+  "productName": "TheraTrack",
+  "version": "1.0.0",
+  "description": "TheraTrack Desktop App",
+  "main": "main.js",
+  "scripts": {
+    "dev": "NODE_ENV=development electron .",
+    "vendor": "node ../scripts/vendor.mjs",
+    "vendor:win": "node ../scripts/vendor.mjs --target win32-x64",
+    "prebuild": "cd ../frontend && npm run build",
+    "build": "electron-builder",
+    "build:mac": "npm run prebuild && electron-builder --mac --arm64",
+    "build:win": "npm run prebuild && electron-builder --win --x64",
+    "build:win:zip": "npm run prebuild && electron-builder --win zip --x64"
+  },
+  "build": {
+    "appId": "de.theratrack.app",
+    "productName": "TheraTrack",
+    "directories": {
+      "output": "../dist-electron",
+      "buildResources": "build"
+    },
+    "npmRebuild": false,
+    "files": [
+      "main.js",
+      "preload.js",
+      "runtime.js",
+      "setup.js",
+      "setup-preload.js",
+      "setup.html",
+      "model-catalog.js"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/dist",
+        "to": "frontend/dist"
+      },
+      {
+        "from": "../backend/app",
+        "to": "backend/app",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**/*",
+          "!**/*.pyc"
+        ]
+      },
+      {
+        "from": "vendor/shared/hf",
+        "to": "vendor/hf"
+      }
+    ],
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.healthcare-fitness",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "TheraTrack nimmt Sitzungen lokal auf, um daraus Protokolle zu erstellen. Die Aufnahmen verlassen dieses Ger\u00e4t nicht.",
+        "NSCameraUsageDescription": "Wird f\u00fcr die Videoaufnahme von Sitzungen ben\u00f6tigt. Die Aufnahmen verlassen dieses Ger\u00e4t nicht."
+      },
+      "extraResources": [
+        {
+          "from": "vendor/darwin-arm64",
+          "to": "vendor"
+        }
+      ]
+    },
+    "dmg": {
+      "title": "TheraTrack ${version}"
+    },
+    "win": {
+      "icon": "../frontend/public/1-f8094381.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "extraResources": [
+        {
+          "from": "vendor/win32-x64",
+          "to": "vendor"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "icon": "../frontend/public/icon.png"
+    },
+    "afterPack": "build/after-pack.js"
+  },
+  "devDependencies": {
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3"
+  },
+  "allowScripts": {
+    "electron@43.2.0": true
+  }
+}

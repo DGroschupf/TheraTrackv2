@@ -1,0 +1,32 @@
+name: Backend tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+      - name: Set up Python
+        run: uv python install 3.12
+      - name: Install test dependencies
+        # The tests only exercise the API/tool executors and the supervision
+        # routers; the heavy ML stack (chromadb / sentence-transformers / kokoro /
+        # torch) is imported lazily and skipped here, so we install a fast subset
+        # via uv rather than a full `uv sync` of pyproject. Runtime deps still live
+        # in pyproject.toml — this is only a CI speed optimisation.
+        run: |
+          uv venv
+          uv pip install pytest fastapi "pydantic>=2" sqlalchemy httpx \
+            python-multipart python-dotenv openai "python-jose[cryptography]" cryptography
+      - name: Run pytest
+        run: uv run --no-sync pytest tests/
